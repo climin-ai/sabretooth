@@ -157,3 +157,23 @@ Project Sabretooth lives in its **own standalone repository and folder** with it
 | **M2 — Day-0 Mothership Vibe Bridge & Verify Gate** | Authenticated Go client for Mothership Vibe (`/api/v1/workspaces`, `/sessions`, `/chat`, `/force`, `/diff`, `/revert`), deterministic verification runner, and stall/budget circuit breakers. | Sabretooth autonomously drives a real Mothership Vibe workspace through a multi-iteration build-test-fix loop until tests pass, and halts cleanly on a simulated doom loop. |
 | **M3 — Mission Control UI & Steering Controls** | React Mission Control UI displaying active goals, live SSE iteration feed, check results, budget meters, and Pause / Steer / Resume / Abort controls. | Developer can launch, observe, steer mid-loop, and abort a live goal from the desktop UI without touching CLI logs. |
 | **M4 — Cloud Model Training Adapter & Factory Templates** | Pluggable Go cloud runner adapter (`SubmitJob`, `PollStatus`, `FetchLogs`, `CancelJob`), `waiting_async` polling loop, starter templates for coding agents/bots/model training, and optional Mammoth escalation webhook. | End-to-end dry-run/live cloud training loop submits a job, polls cheaply, recovers from a simulated config failure via Vibe, and completes when target eval metrics pass. |
+
+## 9. Climin AI Gateway Pricing, Token-Only Policy & BYO GPU (Locked v1.0 · 2026-12-26)
+
+Separate from standard Climin coding-hour plans (`Lite $12 – Max $99/mo`, untouched). **Sabretooth is token-only:** users bring their own cloud GPU key separately inside **Mothership Vibe** (zero managed GPU billing on Climin Gateway). `waiting_async` polling burns **$0** LLM tokens.
+
+| Plan | Price (USD) | Compute Pool | Weekly Cap | Includes |
+| :--- | ---: | ---: | ---: | :--- |
+| **Sabretooth Loop** | **\$29 / mo** | 16,300 credits | 4,075 / wk | Targeted build-test-fix loops · BYO GPU · scoped `clm_live_` Bot API key (ZDR) |
+| **Sabretooth Factory** | **\$79 / mo** | 44,300 credits | 11,075 / wk | Overnight loops + Force bursts + Boost `climin/code-reasoning` · BYO GPU |
+| **Vibe Bots Starter Bundle** | **\$39 / mo** | 13,200 Sabretooth + 8,700 Mammoth | Isolated | Saves \$9/mo · separate sub-buckets |
+| **Vibe Bots Factory Bundle** | **\$109 / mo** | 37,700 Sabretooth + 23,400 Mammoth | Isolated | Saves \$19/mo · Boost reasoning + Boost voice |
+| **Bot Top-Up Pack** | **\$20 one-time** | 11,200 credits | 60-day expiry | Finish overnight loops without auto-overage |
+
+Canonical spec: `Climin AI/docs/business/04-vibe-bots-pricing-v1.0.md`.
+
+### Vibe Host Infrastructure (`BOT-15`–`BOT-18`)
+- **API Key Wiring:** Scoped `clm_live_` Sabretooth key lives encrypted in **Mothership Vibe → Settings → Bots & API Keys** (OS keyring + AES-256-GCM in Go); paired Sabretooth calls models via Vibe Go's scoped proxy (standalone OS-keyring fallback when Vibe is absent).
+- **BYO Cloud GPU Key Vault:** Managed inside **Mothership Vibe → Settings → Bots → Cloud GPU Keys (BYO)** as opaque `gpu_runner_id` aliases with mandatory spend/runtime ceilings. Sabretooth never receives raw GPU keys, and Climin Gateway bills **zero** managed GPU compute.
+- **On / Off Controls:** Independent **Off / Standby / Paused / Active** switch in Vibe Settings & Cockpit (defaults **Off**). Turning Off halts new dispatches, warns on live `waiting_async` cloud jobs, preserves SQLite checkpoints, and never affects Mammoth.
+- **Meters & Top-Ups:** Vibe surfaces loop credit balance, `$0` polling indicator, 25%/week pacing countdown, **Boost Reasoning** toggle (`Sabretooth Factory`), and clean `429` pause state with optional `$20` Top-Up link (zero auto-overage).

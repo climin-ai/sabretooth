@@ -119,6 +119,26 @@ Before a mutation, Sabretooth commits an action ID, goal revision, iteration, ta
 
 If the connection drops, query the receipt and the corresponding Vibe record. Distinguish rejected, accepted, running, terminal and unknown outcomes. A missing response is not proof of rejection. Keep an unresolved action blocked with its reservation intact until reconciled. Never resend an ambiguous mutation or infer identity from the newest session. Stream reconnects only recover observations.
 
+### 3.4 Host-managed API keys, BYO Cloud GPU vault & On/Off lifecycle (Vibe `BOT-15`–`BOT-18`)
+
+Sabretooth uses Mothership Vibe's **dedicated bot infrastructure** (aligned with **Vibe Bots Pricing v1.0** — `Loop $29 / 16,300 credits`, `Factory $79 / 44,300 credits`, or isolated bundle sub-buckets `13,200 / 37,700 credits`; **standard coding-hour plans `Lite–Max` remain untouched**):
+
+- **How Sabretooth is powered (token-only Climin Gateway access):**
+  - **Paired mode (default):** The user saves their scoped `clm_live_` **Sabretooth Bot API key** in Vibe (**Settings → Bots & API Keys**), AES-256-GCM encrypted under Vibe's OS keyring master key inside Go. Sabretooth calls models through **Vibe Go's scoped bot proxy/grant** so raw Climin keys never cross processes or enter TypeScript/SQLite.
+  - **Standalone mode:** Optional fallback stores a user-entered key in Sabretooth's own OS keyring when running headless without Vibe.
+  - **Boost reasoning:** `climin/code-reasoning` escalation is enabled on **Sabretooth Factory / Factory Bundle**; `waiting_async` polling always consumes **$0** LLM tokens.
+- **BYO Cloud GPU Keys inside Mothership Vibe (`BOT-17`):**
+  - Climin AI Gateway sells **zero** managed GPU compute for Sabretooth initially. Users supply their own GPU provider credentials (Modal, RunPod, AWS/SageMaker, custom runner) inside **Mothership Vibe → Settings → Bots → Cloud GPU Keys (BYO)** — encrypted under Vibe's OS keyring.
+  - Vibe binds each credential to an **opaque runner alias** (`gpu_runner_id`) plus user-set max runtime/spend ceilings. Sabretooth Goal Contracts reference only the alias — Sabretooth never handles raw GPU secrets and refuses `cloud_model_training` dispatch if no alias or ceiling is configured.
+- **On / Off & Pause control from Mothership Vibe (`BOT-16`):**
+  - **Off (default on fresh install):** Zero bridge grant, zero new goal/iteration dispatch. If an external `waiting_async` cloud GPU job is active, Vibe warns before stopping and preserves the job ID and ledger state for safe reconciliation.
+  - **Standby / Waiting Async:** `$0` LLM token burn while polling existing jobs on backoff.
+  - **Paused:** Blocks new iterations/dispatch while keeping Mission Control state warm and checkpoints intact.
+  - **Active:** Runs bounded Goal Contract iterations under Vibe's sandbox and per-action allowances.
+  - Toggling Sabretooth Off never affects Mammoth. Closing Vibe preserves enabled Sabretooth runs in HUD/background mode unless *"Quit bots when Vibe closes"* is selected.
+- **Pacing & cap enforcement (`BOT-18`):**
+  - Hard **25%/week pacing cap** and monthly pool cap return `429` cleanly (zero auto-overage). On cap, Sabretooth transitions cleanly to `paused` with a decision packet and optional link to purchase a **$20 Bot Top-Up Pack** (`11,200` credits, 60-day expiry).
+
 ## 4. Goal Contract and durable loop
 
 ### 4.1 Contract
