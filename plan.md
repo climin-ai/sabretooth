@@ -1,6 +1,6 @@
 # Sabretooth development plan
 
-**Target · Linux v0.1** · [Architecture](./architecture.md) · [PRD](./prd-sabretooth.md) · [Vibe reference](./referance.md) · [Design](./design.md)
+**Target · Linux v0.1** · [Architecture](./architecture.md) · [PRD](./prd-sabretooth.md) · [Vibe reference](./reference.md) · [Design](./design.md)
 
 **Start with P0.1.** The first working integration is a read-only exchange between a real Mothership Vibe build and Sabretooth Go. Prove pairing, target selection and revocation before enabling execution. Keep a Vibe integration check in every phase.
 

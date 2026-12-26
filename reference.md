@@ -2,7 +2,7 @@
 
 **[Mothership Vibe](https://github.com/climin-ai/mothership-vibe) is Sabretooth’s execution platform.** Sabretooth owns the goal and decides when the work is complete. Vibe performs the work. [Project Mammoth](https://github.com/climin-ai/mammoth) can optionally notify the developer when a goal needs attention.
 
-The [Sabretooth PRD](./prd-sabretooth.md) defines the product. This reference follows [Mammoth’s development reference](https://github.com/climin-ai/mammoth/blob/e3594ba7b5cda3e6d1ed569606c73d650fd3ce33c704d0785822f8626dd1f420/referance.md). Both cross-app connections still need to be built.
+The [Sabretooth PRD](./prd-sabretooth.md) defines the product. This reference follows [Mammoth’s development reference](https://github.com/climin-ai/mammoth/blob/main/reference.md). Both cross-app connections still need to be built.
 
 ## What belongs where
 

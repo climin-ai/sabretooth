@@ -1,6 +1,6 @@
 # Sabretooth architecture
 
-**Target · Linux v0.1** · [Requirements](./prd-sabretooth.md) · [Vibe integration rules](./referance.md) · [Bot design](./design.md) · [Delivery plan](./plan.md)
+**Target · Linux v0.1** · [Requirements](./prd-sabretooth.md) · [Vibe integration rules](./reference.md) · [Bot design](./design.md) · [Delivery plan](./plan.md)
 
 Sabretooth is Mothership Vibe’s goal-driven engineering bot. A developer specifies a target, checks and limits. Sabretooth chooses the next bounded step, asks Vibe to do the work and checks the result. It can sleep through a training job, survive a restart and explain exactly why it stopped.
 

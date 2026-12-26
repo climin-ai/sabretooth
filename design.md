@@ -2,7 +2,7 @@
 
 **Sabretooth and [Mammoth](https://github.com/climin-ai/mammoth) are sibling bots built for Mothership Vibe.** Both sit in Vibe’s existing canvas and use the same avatar, motion and focus conventions. Mammoth notices opportunities to help. Sabretooth works toward a goal the developer has set and reports what passed, what failed and what needs a decision.
 
-This adapts [Mammoth’s design](https://github.com/climin-ai/mammoth/blob/e3594ba7b5cda3e6d1ed569606c73d650fd3ce33c704d0785822f8626dd1f420/design.md) to the [Sabretooth PRD](./prd-sabretooth.md) and [platform reference](./referance.md). Vibe owns the conversation, composer, plans and approvals. Mission Control shows the goal, iteration timeline, verification evidence, budget and steering controls. Keep those details out of the floating avatar.
+This adapts [Mammoth’s design](https://github.com/climin-ai/mammoth/blob/e3594ba7b5cda3e6d1ed569606c73d650fd3ce33c704d0785822f8626dd1f420/design.md) to the [Sabretooth PRD](./prd-sabretooth.md) and [platform reference](./reference.md). Vibe owns the conversation, composer, plans and approvals. Mission Control shows the goal, iteration timeline, verification evidence, budget and steering controls. Keep those details out of the floating avatar.
 
 ## Appearance
 
