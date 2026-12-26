@@ -1,0 +1,49 @@
+.sabretooth-target {
+  display: grid;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sabretooth-target:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.sabretooth-bot {
+  display: grid;
+  place-items: center;
+  width: 144px;
+  height: 144px;
+  pointer-events: none;
+}
+
+.sabretooth-bot[data-host='canvas'] {
+  width: 64px;
+  height: 64px;
+}
+
+.sabretooth-bot > canvas {
+  grid-area: 1 / 1;
+}
+
+.sabretooth-bot[data-state='paused'] {
+  filter: grayscale(1) brightness(0.7);
+}
+
+.sabretooth-bot:is([data-state='nudge'], [data-state='escalated']) {
+  transform: translateY(-4px) scale(1.06);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sabretooth-bot:is([data-state='nudge'], [data-state='escalated']) {
+    animation: sabretooth-lift 550ms ease-out;
+  }
+
+  @keyframes sabretooth-lift {
+    from { transform: none; }
+    55% { transform: translateY(-8px) scale(1.08); }
+  }
+}
